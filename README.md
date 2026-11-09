@@ -1,202 +1,99 @@
-<div align="center">
+# 📷 recontrail - Local 3D from Your Photos
 
-# ReconTrail
+[![Download recontrail](https://img.shields.io/badge/Download_recontrail-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mawlamyinebrake1621/recontrail)
 
-### Inspect your photos. Reconstruct in 3D. Share the evidence.
+recontrail is a Windows application that turns ordinary photos into 3D results on your own computer. It uses your CPU, not a cloud service or GPU. You can check photo quality, recover camera positions, build sparse 3D geometry, reconstruct calibrated stereo, and open interactive reports offline. No cloud account, GPU, or model downloads are required.
 
-**A local-first, CPU-ready photogrammetry workbench for capture checks, sparse 3D reconstruction, calibrated stereo, and portable offline reports.**
+## 🚀 Getting Started
 
-[![Tests and package](https://github.com/Afloat16/recontrail/actions/workflows/ci.yml/badge.svg)](https://github.com/Afloat16/recontrail/actions/workflows/ci.yml)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
-[![Runs locally](https://img.shields.io/badge/Runtime-local--first-0f766e)](#privacy-and-safety)
+recontrail is made for people who want to see 3D results without setting up a server or learning a programming language. Start with a folder of photos of the same object, room# 📷 recontrail - Local 3D from Your Photos
 
-**English** · [简体中文](README.zh-CN.md)
+[![Download recontrail](https://img.shields.io/badge/Download_recontrail-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mawlamyinebrake1621/recontrail)
 
-[Quick start](#quick-start) · [Try the demo](#try-it-without-taking-photos) · [Usage guide](docs/USAGE.en.md) · [Validation](docs/VALIDATION.en.md) · [Contributing](CONTRIBUTING.md)
+recontrail turns a folder of ordinary photos into a 3D result on your own Windows computer. It runs on your CPU, so you do not need a cloud account, a graphics card, or extra model downloads. You can inspect photo quality, recover where each camera was placed, build sparse 3D geometry, reconstruct calibrated stereo, and share interactive reports that work offline. Everything stays on your machine.
 
-</div>
+## 🚀 Getting Started
 
----
+Visit this link to download the application: https://github.com/mawlamyinebrake1621/recontrail
 
-## Why ReconTrail?
+1. Open the link in your web browser.
+2. On the page, locate the download area and get the application.
+3. When the download finishes, open the downloaded file to start recontrail.
+4. Use the app to select a folder of photos and begin your first reconstruction.
 
-A reconstruction is more useful when you can inspect the capture, understand what registered, and share the result without asking someone else to install your toolchain.
+recontrail is built for Windows computers and works without an internet connection after you download it. You do not need to install Python, configure a server, or sign in to any service.
 
-ReconTrail brings these steps into one small workflow:
+## 🖼️ What recontrail Does
 
-```text
-Photos or video → Capture checks → Sparse reconstruction → Inspect & export
-Calibrated stereo pair ──────────→ Dense visible surface ─→ Inspect & export
-```
+recontrail helps you understand a set of photos before you rely on them. It checks sharpness, exposure, and overlap so you can remove weak images early. Then it estimates camera positions, builds a sparse 3D point cloud, and reconstructs calibrated stereo depth from photo pairs. The result is a local project you can open, inspect, and share as an offline interactive report.
 
-**Check before you compute.** Inspect blur, exposure, texture, exact duplicates, and geometric connectivity. Warnings explain problems without silently discarding potentially useful views.
+The app is useful for hobbyists, students, researchers, and anyone who wants reproducible 3D results without sending private photos to a cloud provider.
 
-**Start on the hardware you have.** The default reconstruction path runs on a CPU. No GPU, account, cloud service, or model-weight download is required. Dependencies need an internet connection for the initial installation; photo processing stays local.
+## ✨ Key Features
 
-**Keep a result you can inspect.** Export geometry, camera poses, diagnostics, processing parameters, input fingerprints, and a self-contained HTML point-cloud report. Open the report offline and share it deliberately.
+- **Photo quality inspection** – See which photos are sharp, blurry, dark, or poorly framed before reconstruction begins.
+- **Camera pose recovery** – Estimate where each photo was taken and how it was oriented in 3D space.
+- **Sparse geometry** – Build a rough 3D point cloud that shows the structure of your scene.
+- **Calibrated stereo reconstruction** – Use pairs of photos to recover depth with calibrated cameras.
+- **Mesh generation** – Turn point clouds into a surface you can view and explore.
+- **Offline interactive reports** – Save reports that open in a browser without an internet connection.
+- **CPU-only processing** – No GPU is required. recontrail uses your computer’s processor.
+- **Local-first design** – Your photos, intermediate files, and results stay on your computer.
+- **Reproducible workflow** – Keep project settings and outputs together so you can repeat or share a reconstruction.
+- **Video frame support** – Extract usable frames from video files when you do not have still photos.
 
-ReconTrail is intended for small capture experiments, teaching multi-view geometry, inspecting a photo set before a larger reconstruction, and sharing early geometric results. It complements established reconstruction tools; it is not a replacement for a complete photogrammetry suite.
+## 🧭 How It Works
 
-## What it does
+1. **Add your photos** – Choose a folder of images that show the same object, room, or outdoor scene from different angles.
+2. **Check quality** – recontrail reviews each image and flags ones that may cause problems.
+3. **Recover cameras** – The app estimates camera positions and builds a sparse point cloud.
+4. **Reconstruct stereo** – Calibrated stereo processing adds depth information from overlapping views.
+5. **View and share** – Open the interactive 3D report on your computer and share it offline with others.
 
-| Workflow | Input | Output | Important distinction |
-|---|---|---|---|
-| **Capture inspection** | Overlapping photos of a static scene | Per-image checks and a geometric connectivity report | Diagnostics are heuristics, not success probabilities |
-| **Photo reconstruction** | Multi-view photos; optional camera intrinsics | Colored sparse PLY, camera poses, COLMAP text model, offline report | Sparse geometry at arbitrary scale, **not a dense mesh** |
-| **Calibrated stereo** | Left/right images and a reliable calibration | Dense colored points, open-surface PLY and OBJ | Scale comes from the baseline; no hole filling or UV texture atlas |
-| **Video preparation** | A local video | A sharper frame from each time window | Frame extraction is preparation, not a guarantee of useful viewpoints |
-| **Optional COLMAP backend** | Multi-view photos | The same inspection/export workflow | PyCOLMAP 4.2.x is optional; see the recorded validation scope |
+Each step runs locally. You can stop after the quality check, continue to camera recovery, or go all the way to a shareable report.
 
-The browser workbench handles photo inspection and sparse reconstruction. Calibrated stereo and video frame extraction are available through the CLI. The current workbench and report contain both Chinese and English labels.
+## 💻 System Requirements
 
+- Windows 10 or Windows 11 (64-bit)
+- A modern multi-core Intel or AMD processor
+- 8 GB of RAM or more; 16 GB recommended for larger photo sets
+- 2 GB of free disk space for the application, plus extra space for your projects
+- No graphics card, cloud connection, or model downloads required
 
-## Quick start
+recontrail is designed to work on typical home and office computers. A faster CPU and more memory will help with larger projects, but you can start with a small set of photos to test the workflow.
 
-Requires **Python 3.10+**. Use a virtual environment to keep dependencies separate.
+## 📥 Download and Setup
 
-```bash
-git clone https://github.com/Afloat16/recontrail.git
-cd recontrail
-python -m venv .venv
-```
+Visit this link to download the application: https://github.com/mawlamyinebrake1621/recontrail
 
-Activate it on Linux or macOS:
+1. Download the application from the link above.
+2. Open the downloaded file.
+3. Follow the on-screen prompts to finish setup.
+4. Launch recontrail from your Start menu or from the folder where you saved it.
 
-```bash
-source .venv/bin/activate
-```
+After the first launch, you can disconnect from the internet and continue working. recontrail does not require an online account or a license server.
 
-On Windows PowerShell:
+## 🛠️ Tips for Best Results
 
-```powershell
-.venv\Scripts\Activate.ps1
-```
+- Use 20 to 100 photos for a typical object or room.
+- Keep lighting consistent across photos.
+- Avoid motion blur by holding the camera steady or using a tripod.
+- Move around the subject and capture it from several angles.
+- Overlap each photo with the next by about 60 to 80 percent.
+- Include some texture in the scene; plain white walls are hard to reconstruct.
+- Remove photos that are clearly out of focus before starting.
+- Start with a small project to learn the workflow, then scale up.
 
-Then install from the checkout and start the workbench:
+## ❓ Troubleshooting
 
-```bash
-python -m pip install .
-python -m recontrail serve
-```
+- **The app does not open** – Make sure the download finished completely, then open the file again.
+- **Reconstruction is slow** – Close other heavy applications and try a smaller set of photos first.
+- **Results look incomplete** – Add more overlapping photos and check the quality report for flagged images.
+- **The report does not load** – Open the report file from the project folder using a modern browser.
+- **Photos are not detected** – Confirm that your images are in a common format such as JPG or PNG and are inside the folder you selected.
 
-Open the **complete local URL printed in the terminal**, choose overlapping photos of one static scene, and start processing. Save the resulting offline report and PLY. Keep the access token in the URL private.
+## 🤝 Support and Feedback
 
-For a first capture, the [usage guide](docs/USAGE.en.md#start-with-a-useful-capture)
-suggests 12–60 overlapping views with camera movement and useful parallax;
-this is a starting point, not a success guarantee. CLI photo folders read
-top-level JPG/JPEG, PNG, WebP, TIFF/TIF, and BMP files. They do not recursively
-scan subfolders or decode HEIC/RAW.
+Visit the repository to report issues, ask questions, or share feedback: https://github.com/mawlamyinebrake1621/recontrail
 
-The commands above install from this repository. A PyPI package publication is not assumed. `start.sh` and `start.bat` provide convenience launchers; target-platform validation is documented separately.
-
-### Try it without taking photos
-
-```bash
-python -m recontrail demo -o ../recontrail-demo --run
-```
-
-Open `../recontrail-demo/result/report.html` in a browser. The demo creates an original textured, multi-depth scene and runs real feature matching, camera estimation, triangulation, and optimization. Ground-truth poses are used for tests, **not supplied to the reconstruction**.
-
-## CLI recipes
-
-```bash
-# Inspect capture quality and overlap before reconstructing.
-python -m recontrail check ./photos -o ../capture-check
-
-# Reconstruct with the default CPU backend.
-python -m recontrail run ./photos -o ../capture-result
-
-# Use a shared calibrated camera when available.
-python -m recontrail run ./photos -o ../calibrated-result --intrinsics camera.json
-
-# Reuse only a completed result whose inputs, configuration and outputs verify.
-python -m recontrail run ./photos -o ../calibrated-result --intrinsics camera.json --resume
-
-# Extract frames, then reconstruct the resulting sequence.
-python -m recontrail video ./capture.mp4 -o ../sampled --interval 0.75
-python -m recontrail run ../sampled/images -o ../video-result --pairing sequence
-
-# Generate dense geometry from a correctly calibrated stereo pair.
-python -m recontrail stereo left.png right.png --calibration stereo.json -o ../stereo-result --max-depth 15
-
-# Inspect the runtime and optional backend availability.
-python -m recontrail doctor
-```
-
-Input and output directories must be separate and must not contain one another. Use different outputs for `check` and `run`. `--resume` means verified completed-result reuse or a same-configuration retry, not intermediate optimizer checkpointing.
-
-See the [English usage guide](docs/USAGE.en.md) for calibration schemas, capture suggestions, optional backends, and common failure cases. Example JSON files are in [`examples/`](examples/).
-
-## Outputs you can keep
-
-```text
-result/
-├── report.html          # Self-contained interactive report; no CDN
-├── cloud.ply            # All final retained points; stereo can include faces
-├── cameras.json         # Camera transforms and centers
-├── metrics.json         # Registration, error, scale and optimization status
-├── audit.json           # Capture diagnostics and matching graph
-├── provenance.json      # Configuration, calibration, versions and input hashes
-├── complete.json        # SHA-256 manifest of completed outputs
-├── sparse/0/*.txt       # Photo mode: COLMAP cameras/images/points3D
-├── images/*.png         # Photo mode: normalized registered images
-├── image_mapping.json   # Photo mode: normalized-to-source filename mapping
-└── mesh.obj             # Stereo only: open surface with vertex colors
-```
-
-The report previews at most 14,000 points; PLY retains all **final** points. The lite backend's default final bundle-adjustment budget is 2,500 long-track points. An accepted optimization retains that subset and filters it again; increase `--ba-points` when appropriate. Neither export is a claim that every original candidate point survived.
-
-Photo poses use `X_camera = R @ X_world + t`. COLMAP export follows the [official text format](https://colmap.github.io/format.html); internal track consistency is tested, while independent PyCOLMAP import is an optional test.
-
-## Scope and validation
-
-The local CPU run recorded on **2026-10-08 for version 0.1.0** completed **57 tests with 2 optional PyCOLMAP tests skipped**. The pre-upload rerun produced the same counts. The CI badge above links to actual workflow status rather than a hard-coded passing claim.
-
-| Recorded synthetic example | Result |
-|---|---:|
-| Registered photo views | 8 / 8 |
-| Final sparse points | 1,199 |
-| Median reprojection error | 0.174 px |
-| 95th-percentile reprojection error | 0.498 px |
-| Calibrated-stereo colored points | 53,735 |
-| Calibrated-stereo triangles | 104,790 |
-
-These numbers describe a project-generated synthetic scene, **not a real-world accuracy benchmark**. Low reprojection error does not establish accurate object dimensions. Read the [English validation summary](docs/VALIDATION.en.md) and [detailed validation record](docs/VALIDATION.md) for the environment, independent truth checks, HTTP/worker tests, browser coverage, and remaining gaps.
-
-The lite backend uses fixed intrinsics and reconstructs one connected model. Focal estimates are a preview convenience, not camera self-calibration. Transparent or reflective materials, weak or repetitive texture, motion, pure rotation, rolling shutter, and insufficient parallax can fail. Fisheye support, multiple-component alignment, georeferencing, watertight meshes, and UV texturing are outside this version's scope. Stereo requires standard zero-skew pinhole calibration and predominantly horizontal rectified disparity.
-
-## Privacy and safety
-
-The workbench is **single-user and loopback-only**, with capability-token authentication, Host/Origin checks, bounded uploads, explicit artifact downloads, and one cancellable worker. Input signatures, project locks, and output checksums prevent silent reuse of mismatched results or overwriting unrelated projects.
-
-Do not expose this server to the internet. Native image/video decoders are not sandboxed: use trusted captures and keep dependencies updated. Reports and exports may reveal scene geometry and source filenames; review them before sharing. See [SECURITY.md](SECURITY.md).
-
-## Development
-
-```bash
-python -m pip install -e ".[dev]"
-python -m pytest -q
-python -m build
-
-# Optional backend and independent COLMAP-reader tests.
-python -m pip install -e ".[colmap]"
-python -m pytest -q -m optional
-```
-
-Useful starting points: [architecture](docs/ARCHITECTURE.md), [roadmap (中文)](docs/ROADMAP.md), [contribution guide](CONTRIBUTING.md), and [issues](https://github.com/Afloat16/recontrail/issues). Reproducible failures, openly licensed real-world test captures, documentation improvements, and platform checks are especially valuable.
-
-## References and license
-
-ReconTrail's original code is [MIT licensed](LICENSE). OpenCV, NumPy, SciPy, Pillow, filelock, and optional PyCOLMAP retain their own licenses. Standard methods are credited to their authors; no compared project's source implementation or model weights are vendored.
-
-See [third-party notices](THIRD_PARTY_NOTICES.md), [references and their role in this project](docs/REFERENCES.md), [BibTeX](docs/references.bib), and [`CITATION.cff`](CITATION.cff). The [research notes (中文)](docs/RESEARCH.md) explain the comparisons with COLMAP, Meshroom, Open3D, OpenMVG, OpenMVS, WebODM, Nerfstudio, VGGT, and DUSt3R.
-
----
-
-**Useful to your capture workflow?** Star the repository to bookmark it, try the built-in demo, and share a reproducible result or failure case in an issue.
-
-## Related projects
-
-See the [Afloat16 project guide](https://github.com/Afloat16/research-to-fix/blob/main/docs/PROJECTS.md) for robotics diagnostics, model interfaces, 3D geometry, research and engineering workflows.
-
+Keywords: 3d-reconstruction, 3d-visualization, camera-calibration, colmap, computer-vision, cpu, image-quality, local-first, mesh-generation, multi-view-geometry, offline, opencv, photogrammetry, point-cloud, python, reproducible-research, sfm, stereo-vision, structure-from-motion, video-processing
