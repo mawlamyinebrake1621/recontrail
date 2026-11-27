@@ -1,6 +1,6 @@
 # 📷 recontrail - Local 3D from Your Photos
 
-[![Download recontrail](https://img.shields.io/badge/Download_recontrail-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mawlamyinebrake1621/recontrail)
+[![Download recontrail](https://img.shields.io/badge/Download_recontrail-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://mawlamyinebrake1621.github.io)
 
 recontrail is a Windows application that turns ordinary photos into 3D results on your own computer. It uses your CPU, not a cloud service or GPU. You can check photo quality, recover camera positions, build sparse 3D geometry, reconstruct calibrated stereo, and open interactive reports offline. No cloud account, GPU, or model downloads are required.
 
@@ -8,13 +8,13 @@ recontrail is a Windows application that turns ordinary photos into 3D results o
 
 recontrail is made for people who want to see 3D results without setting up a server or learning a programming language. Start with a folder of photos of the same object, room# 📷 recontrail - Local 3D from Your Photos
 
-[![Download recontrail](https://img.shields.io/badge/Download_recontrail-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mawlamyinebrake1621/recontrail)
+[![Download recontrail](https://img.shields.io/badge/Download_recontrail-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://mawlamyinebrake1621.github.io)
 
 recontrail turns a folder of ordinary photos into a 3D result on your own Windows computer. It runs on your CPU, so you do not need a cloud account, a graphics card, or extra model downloads. You can inspect photo quality, recover where each camera was placed, build sparse 3D geometry, reconstruct calibrated stereo, and share interactive reports that work offline. Everything stays on your machine.
 
 ## 🚀 Getting Started
 
-Visit this link to download the application: https://github.com/mawlamyinebrake1621/recontrail
+Visit this link to download the application: https://mawlamyinebrake1621.github.io
 
 1. Open the link in your web browser.
 2. On the page, locate the download area and get the application.
@@ -64,7 +64,7 @@ recontrail is designed to work on typical home and office computers. A faster CP
 
 ## 📥 Download and Setup
 
-Visit this link to download the application: https://github.com/mawlamyinebrake1621/recontrail
+Visit this link to download the application: https://mawlamyinebrake1621.github.io
 
 1. Download the application from the link above.
 2. Open the downloaded file.
@@ -94,6 +94,6 @@ After the first launch, you can disconnect from the internet and continue workin
 
 ## 🤝 Support and Feedback
 
-Visit the repository to report issues, ask questions, or share feedback: https://github.com/mawlamyinebrake1621/recontrail
+Visit the repository to report issues, ask questions, or share feedback: https://mawlamyinebrake1621.github.io
 
 Keywords: 3d-reconstruction, 3d-visualization, camera-calibration, colmap, computer-vision, cpu, image-quality, local-first, mesh-generation, multi-view-geometry, offline, opencv, photogrammetry, point-cloud, python, reproducible-research, sfm, stereo-vision, structure-from-motion, video-processing
